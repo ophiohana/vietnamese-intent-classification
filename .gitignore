@@ -74,7 +74,8 @@ data/
 # TRAINED MODELS - DO NOT PUSH
 # ==========================================
 
-models/
+/models/
+/artifacts/
 *.joblib
 *.pkl
 *.pickle
