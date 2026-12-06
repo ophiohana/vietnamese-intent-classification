@@ -1,0 +1,32 @@
+                            precision    recall  f1-score   support
+
+              abbreviation       1.00      0.95      0.97        20
+                  aircraft       0.92      1.00      0.96        11
+           aircraft#flight       0.00      0.00      0.00         1
+ aircraft#flight#flight_no       0.00      0.00      0.00         0
+                   airfare       0.92      0.95      0.93        37
+            airfare#flight       0.83      0.83      0.83         6
+       airfare#flight_time       0.00      0.00      0.00         2
+                   airline       0.93      1.00      0.97        14
+         airline#flight_no       0.00      0.00      0.00         0
+                   airport       0.67      0.67      0.67         3
+                  capacity       1.00      1.00      1.00         1
+                      city       1.00      1.00      1.00         1
+          city#flight_time       0.00      0.00      0.00         0
+                  distance       0.33      0.33      0.33         3
+                    flight       0.98      1.00      0.99       349
+          flight#flight_no       0.00      0.00      0.00         0
+        flight#flight_time       0.00      0.00      0.00         0
+                 flight_no       0.00      0.00      0.00         0
+     flight_no#flight_time       0.00      0.00      0.00         0
+               flight_time       1.00      0.64      0.78        11
+               ground_fare       0.67      0.50      0.57         4
+ground_fare#ground_service       0.00      0.00      0.00         0
+            ground_service       1.00      1.00      1.00        25
+                      meal       0.00      0.00      0.00         0
+                  quantity       1.00      0.80      0.89        10
+               restriction       1.00      1.00      1.00         2
+
+                  accuracy                           0.96       500
+                 macro avg       0.51      0.49      0.50       500
+              weighted avg       0.96      0.96      0.96       500
