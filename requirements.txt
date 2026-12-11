@@ -6,3 +6,4 @@ scipy
 joblib
 ipykernel
 torch
+streamlit
