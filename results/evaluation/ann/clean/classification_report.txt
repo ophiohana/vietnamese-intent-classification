@@ -1,0 +1,33 @@
+                            precision    recall  f1-score   support
+
+              abbreviation     1.0000    1.0000    1.0000        52
+                  aircraft     0.6667    0.8889    0.7619         9
+           aircraft#flight     0.0000    0.0000    0.0000         1
+ aircraft#flight#flight_no     0.0000    0.0000    0.0000         0
+                   airfare     0.8036    1.0000    0.8911        45
+            airfare#flight     1.0000    0.2941    0.4545        17
+                   airline     1.0000    1.0000    1.0000        17
+            airline#flight     0.0000    0.0000    0.0000         1
+         airline#flight_no     0.0000    0.0000    0.0000         1
+                   airport     1.0000    0.9444    0.9714        18
+                  capacity     0.9524    0.9524    0.9524        21
+                      city     1.0000    0.1667    0.2857         6
+          city#flight_time     0.0000    0.0000    0.0000         0
+                  day_name     0.0000    0.0000    0.0000         2
+                  distance     1.0000    0.7000    0.8235        10
+                    flight     0.9701    0.9856    0.9778       626
+          flight#flight_no     0.0000    0.0000    0.0000         0
+        flight#flight_time     0.0000    0.0000    0.0000         0
+                 flight_no     0.7500    0.7500    0.7500         8
+     flight_no#flight_time     0.0000    0.0000    0.0000         0
+               flight_time     1.0000    1.0000    1.0000         1
+               ground_fare     1.0000    0.8571    0.9231         7
+ground_fare#ground_service     0.0000    0.0000    0.0000         0
+            ground_service     0.9000    1.0000    0.9474        36
+                      meal     1.0000    0.6667    0.8000         6
+                  quantity     0.8750    1.0000    0.9333         7
+               restriction     1.0000    1.0000    1.0000         2
+
+                  accuracy                         0.9530       893
+                 macro avg     0.5895    0.5261    0.5360       893
+              weighted avg     0.9518    0.9530    0.9453       893

@@ -1,0 +1,5 @@
+model,both_correct,both_wrong,improved,worsened
+ANN,846,32,5,10
+Majority,626,267,0,0
+NB,808,83,1,1
+SVM,864,29,0,0
