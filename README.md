@@ -41,7 +41,7 @@ requirements.txt
 Chạy tại thư mục gốc của repository (Windows PowerShell):
 
 ```powershell
-git clone -b integration/final-demo https://github.com/ophiohana/vietnamese-intent-classification.git
+git clone -b main https://github.com/ophiohana/vietnamese-intent-classification.git
 cd vietnamese-intent-classification
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -162,4 +162,3 @@ Trích dẫn công trình gốc:
 Dao, M. H., Truong, T. H., & Nguyen, D. Q. (2021).
 *Intent Detection and Slot Filling for Vietnamese*.
 INTERSPEECH 2021.
-
