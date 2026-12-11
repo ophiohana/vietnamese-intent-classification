@@ -1,0 +1,13 @@
+train_version,reference_split,comparison_split,text_column,reference_samples,comparison_samples,unique_matching_sentences,matching_samples,matching_sentence_and_intent_samples
+original,train,dev,sentence,4478,500,13,14,14
+original,train,dev,normalized_sentence,4478,500,13,14,14
+original,train,test,sentence,4478,893,11,13,13
+original,train,test,normalized_sentence,4478,893,11,13,13
+original,dev,test,sentence,500,893,5,6,6
+original,dev,test,normalized_sentence,500,893,5,6,6
+clean,train,dev,sentence,4273,500,13,14,14
+clean,train,dev,normalized_sentence,4273,500,13,14,14
+clean,train,test,sentence,4273,893,11,13,13
+clean,train,test,normalized_sentence,4273,893,11,13,13
+clean,dev,test,sentence,500,893,5,6,6
+clean,dev,test,normalized_sentence,500,893,5,6,6

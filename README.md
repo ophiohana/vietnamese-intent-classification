@@ -101,8 +101,56 @@ result = clf.predict("Giá vé máy bay đi Đà Nẵng là bao nhiêu?", top_k=
 
 Chi tiết kết quả: [NB](results/naive_bayes/tuning_results.csv) · [SVM](results/svm/best_results.csv) · [ANN](results/ann/tuning/tuning_results.csv) · [Độ ổn định ANN theo seed](results/ann/seed_evaluation/seed_summary.csv).
 
-Các chỉ số trên được tính trên tập Dev, không phải kết quả Test cuối cùng. Module đánh giá dùng chung còn hỗ trợ `observed_macro_f1` (chỉ xét các nhãn xuất hiện trong tập đánh giá).
+Các chỉ số Dev dùng để chọn cấu hình mô hình. Module đánh giá dùng chung còn hỗ trợ `observed_macro_f1`, tính trên các nhãn xuất hiện trong tập đánh giá.
 
+## 7. Kết quả trên tập Test chính thức
+
+Đánh giá các mô hình đã lưu trên 893 mẫu PhoATIS Test. Macro-F1 dùng 27 nhãn trong hợp của Train và Test, với `zero_division=0`. Observed Macro-F1 dùng 21 nhãn có mặt trong Test. Có 4 mẫu Test mang nhãn chưa gặp trong Train.
+
+| Mô hình | Tập huấn luyện | Accuracy | Macro-F1 | Observed Macro-F1 | Weighted-F1 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Majority (`flight`) | Original và Clean | 0.7010 | 0.0305 | 0.0392 | 0.5778 |
+| NB | Original | 0.9059 | 0.4581 | 0.5890 | 0.8892 |
+| NB | Clean | 0.9059 | 0.4583 | 0.5893 | 0.8894 |
+| SVM-06 | Original | 0.9675 | 0.5742 | 0.7383 | 0.9646 |
+| SVM-06 | Clean | 0.9675 | 0.5742 | 0.7383 | 0.9646 |
+| ANN-07 | Original | 0.9586 | 0.5554 | 0.7141 | 0.9546 |
+| ANN-07 | Clean | 0.9530 | 0.5360 | 0.6892 | 0.9453 |
+
+SVM-06 đạt Accuracy và Macro-F1 cao nhất trên Test ở cả hai phiên bản Train. Xem [kết quả đầy đủ](results/evaluation/test_summary.csv) và [các cặp nhãn hay nhầm](results/evaluation/confusion_pairs.csv).
+
+## 8. Kiểm tra rò rỉ dữ liệu và trùng lặp giữa các tập
+
+Từ vựng và trọng số IDF của cả sáu cấu hình khớp chính xác khi fit lại chỉ trên Train tương ứng. Mã dùng Dev để chọn cấu hình và checkpoint, rồi dùng Test để đánh giá mô hình đã lưu. Kiểm tra trùng lặp câu sử dụng chuẩn hóa Unicode NFC, chữ thường và khoảng trắng.
+
+| Cặp tập | Câu khác nhau bị trùng | Số dòng trùng trong tập thứ hai |
+| --- | ---: | ---: |
+| Train ↔ Dev | 13 | 14/500 (2,80%) |
+| Train ↔ Test | 11 | 13/893 (1,46%) |
+| Dev ↔ Test | 5 | 6/893 (0,67%) |
+
+Bản Clean chỉ làm sạch bên trong Train nên các số trên giống nhau ở Original và Clean. Cả sáu cấu hình đều dự đoán đúng 13 dòng Test trùng Train. Khi loại các dòng này, Accuracy giảm từ 0,05 đến 0,14 điểm phần trăm. Ngoài ra, 8 dòng Test khác câu nhưng có vector TF-IDF giống hệt một dòng Train. Kiểm tra này đo câu trùng chính xác và vector giống hệt nhau, chưa đo câu gần trùng hoặc diễn đạt lại.
+
+Kết quả bổ sung trên 876 dòng Test không trùng câu với Train hoặc Dev. Macro-F1 vẫn dùng cùng 27 nhãn như Test chính thức.
+
+| Mô hình | Tập huấn luyện | Accuracy | Macro-F1 |
+| --- | --- | ---: | ---: |
+| NB | Original | 0.9041 | 0.4515 |
+| NB | Clean | 0.9041 | 0.4517 |
+| SVM-06 | Original | 0.9669 | 0.5742 |
+| SVM-06 | Clean | 0.9669 | 0.5742 |
+| ANN-07 | Original | 0.9578 | 0.5552 |
+| ANN-07 | Clean | 0.9521 | 0.5359 |
+
+SVM-06 cũng dẫn đầu trên 867 dòng Test còn lại sau khi loại các dòng có vector TF-IDF trùng với Train hoặc Dev.
+
+```powershell
+python -X utf8 -m src.evaluation.evaluate_all
+python -m src.evaluation.error_analysis
+python -m src.evaluation.leakage_audit
+```
+
+Audit cần dữ liệu PhoATIS và artifacts của cả sáu cấu hình. Kết quả công bố gồm [số liệu trùng lặp](results/evaluation/leakage_audit/split_overlap.csv), [kiểm tra artifacts](results/evaluation/leakage_audit/artifact_checks.csv) và [chỉ số trên từng tập con](results/evaluation/leakage_audit/test_subset_metrics.csv).
 
 ## Nguồn dữ liệu
 
